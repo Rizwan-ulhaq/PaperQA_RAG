@@ -1,0 +1,24 @@
+# Core (enough to run the full pipeline offline)
+numpy>=1.24
+scikit-learn>=1.3
+
+# Document loading
+pypdf>=4.0
+langchain>=0.2
+langchain-community>=0.2
+
+# Embeddings and reranking (dense transformer backend)
+sentence-transformers>=2.2
+
+# NLP sentence segmentation
+spacy>=3.7
+
+# BM25 (a built-in implementation is used when this is absent)
+rank-bm25>=0.2.2
+
+# API service
+fastapi>=0.110
+uvicorn>=0.29
+
+# Development
+pytest>=8.0

@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.env
+.pytest_cache/
+
+# Index artifacts
+data/index/*.pkl
+data/index/*.npy
+data/index/*.json
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store

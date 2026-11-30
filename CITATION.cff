@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "PaperQA_RAG: Intelligent Document Retrieval and Question Answering"
+abstract: >-
+  A retrieval-augmented question answering system over research papers and
+  documents, combining sentence-aware chunking, hybrid dense and BM25
+  retrieval, reranking, and citation-grounded answers.
+authors:
+  - family-names: "Ul Haq"
+    given-names: "Rizwan"
+version: 0.1.0
+license: MIT
+keywords:
+  - retrieval-augmented generation
+  - question answering
+  - information retrieval
+  - document understanding

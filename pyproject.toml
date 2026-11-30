@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paperqa-rag"
+version = "0.1.0"
+description = "Intelligent document retrieval and question answering with hybrid retrieval, reranking and citation-grounded answers."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Rizwan Ul Haq" },
+]
+requires-python = ">=3.10"
+keywords = ["rag", "retrieval", "question-answering", "langchain", "embeddings"]
+dependencies = [
+    "numpy>=1.24",
+    "scikit-learn>=1.3",
+]
+
+[project.optional-dependencies]
+full = [
+    "sentence-transformers>=2.2",
+    "langchain>=0.2",
+    "langchain-community>=0.2",
+    "spacy>=3.7",
+    "rank-bm25>=0.2.2",
+    "pypdf>=4.0",
+]
+api = [
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+paperqa = "paperqa_rag.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
