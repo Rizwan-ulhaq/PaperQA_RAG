@@ -12,8 +12,8 @@ def _chunks() -> list[Chunk]:
         "task using attention mechanisms over image patches.",
         "Cooking rice requires boiling water and a covered pot, then resting "
         "the grains for twenty minutes before serving.",
-        "Fracture detection in radiographs uses convolutional networks "
-        "trained on X-ray images of bones and joints.",
+        "Recurrent networks process sequences step by step, carrying a "
+        "hidden state across time steps to model temporal dependencies.",
     ]
     return [
         Chunk(chunk_id=f"doc{i}.md#p1-0", source=f"doc{i}.md", title=f"Doc {i}",
@@ -33,7 +33,7 @@ def _dense(chunks) -> DenseRetriever:
 def test_bm25_finds_keyword_document():
     chunks = _chunks()
     retriever = BM25Retriever(chunks)
-    results = retriever.search("radiographs fracture", top_k=3)
+    results = retriever.search("hidden state sequences", top_k=3)
     assert results
     assert results[0][0] == 2
 
@@ -42,8 +42,8 @@ def test_dense_finds_matching_document():
     chunks = _chunks()
     dense = _dense(chunks)
     results = dense.search(
-        "Which system uses convolutional networks for fracture detection "
-        "in X-ray images?",
+        "Which network carries a hidden state across time steps in a "
+        "sequence?",
         top_k=3,
     )
     assert results
@@ -55,7 +55,7 @@ def test_dense_finds_matching_document():
 def test_hybrid_fuses_both_rankings():
     chunks = _chunks()
     hybrid = HybridRetriever(dense=_dense(chunks), bm25=BM25Retriever(chunks))
-    results = hybrid.search("fracture radiographs networks", top_k=3)
+    results = hybrid.search("hidden state time steps", top_k=3)
     indices = [index for index, _ in results]
     assert indices[0] == 2
     assert len(indices) == len(set(indices))

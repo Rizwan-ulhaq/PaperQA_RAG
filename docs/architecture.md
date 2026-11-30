@@ -75,5 +75,7 @@ hit rate@k and MRR measure whether the right document is found and how
 highly it ranks; context precision measures how much of the retrieved
 context comes from the expected source; context recall measures whether
 the retrieved context covers the keywords a correct answer needs. The
-shipped benchmark lives in `examples/questions.json` over the four sample
-papers in `examples/papers/`.
+shipped benchmark lives in `examples/questions.json` and runs over
+"Attention Is All You Need" (arXiv:1706.03762), which
+`examples/download_paper.sh` fetches into `examples/papers/`; downloaded
+papers are kept out of version control.

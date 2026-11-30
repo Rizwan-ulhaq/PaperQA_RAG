@@ -20,4 +20,6 @@ Initial release.
   recall
 - Command-line interface (`paperqa index`, `paperqa ask`,
   `paperqa evaluate`) and a FastAPI service
-- Four sample papers and an eight-question benchmark under `examples/`
+- An eight-question benchmark under `examples/`, run over "Attention Is
+  All You Need" (arXiv:1706.03762), fetched at setup time by
+  `examples/download_paper.sh` rather than committed to the repository

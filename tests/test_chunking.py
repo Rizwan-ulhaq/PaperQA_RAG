@@ -16,7 +16,7 @@ def test_split_sentences_boundaries():
 
 def test_chunks_respect_budget_and_carry_provenance():
     text = " ".join(
-        f"Sentence number {i} discusses gastric lesions and endoscopy findings."
+        f"Sentence number {i} discusses retrieval stages and ranking findings."
         for i in range(30)
     )
     chunker = SentenceChunker(chunk_size=300, overlap=60)

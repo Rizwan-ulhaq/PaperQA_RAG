@@ -19,11 +19,14 @@ Intelligent document retrieval and question answering over research papers — L
 pip install -r requirements.txt
 pip install -e .
 
-# Index the sample papers (25 chunks)
+# Fetch the paper used by the examples (Attention Is All You Need, arXiv:1706.03762)
+bash examples/download_paper.sh
+
+# Index the downloaded paper
 paperqa index examples/papers
 
 # Ask a question
-paperqa ask "What classification accuracy and Dice score did the hybrid cascaded framework achieve for gastric cancer?"
+paperqa ask "What BLEU score did the Transformer achieve on the WMT 2014 English-to-German translation task?"
 
 # Or serve the API
 uvicorn app:app --port 8000
@@ -35,30 +38,31 @@ The CLI also runs without installation as `python -m paperqa_rag` with `src` on 
 
 ## Example Output
 
-Indexed over the four sample papers in `examples/papers/`:
+Indexed over "Attention Is All You Need" (arXiv:1706.03762), downloaded with `examples/download_paper.sh`:
 
 ```text
-$ paperqa ask "What classification accuracy and Dice score did the hybrid cascaded framework achieve for gastric cancer?"
+$ paperqa ask "What BLEU score did the Transformer achieve on the WMT 2014 English-to-German translation task?"
 
-Answer: An ablation study showed that removing the vision transformer reduced accuracy by
-2.8 points, and removing the cascade's region proposal stage reduced the Dice score by
-0.04, confirming that both components contribute. [1] The hybrid cascaded framework
-achieved an overall classification accuracy of 96.2 percent, with per-class F1 scores
-above 0.93 for every category and 0.95 for early gastric cancer. [2] Compared with a
-ResNet-101 baseline and a standalone transformer baseline, the hybrid model improved
-accuracy by 3.1 and 1.9 points respectively. [3] This work presents a hybrid cascaded
-deep learning framework that couples convolutional networks with a vision transformer
-for the multiclass classification and segmentation of gastric cancer in endoscopic
-images. [4] On a curated multi-centre endoscopic dataset, the proposed framework
-achieved a classification accuracy of 96.2 percent and a mean Dice coefficient of 0.91
-for lesion segmentation, outperforming single-stage convolutional baselines. [5]
+Answer: Our model achieves 28.4 BLEU on the WMT 2014 English- to-German translation
+task, improving over the existing best results, including ensembles, by over 2 BLEU.
+[1] On the WMT 2014 English-to-French translation task, our model establishes a new
+single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight
+GPUs, a small fraction of the training costs of the best models from the literature.
+[2] 6 Results 6.1 Machine Translation On the WMT 2014 English-to-German translation
+task, the big transformer model (Transformer (big) in Table 2) outperforms the best
+previously reported models (including ensembles) by more than 2.0 BLEU, establishing
+a new state-of-the-art BLEU score of 28.4. [3] On both WMT 2014 English-to-German
+and WMT 2014 English-to-French translation tasks, we achieve a new state of the art.
+[4] On the WMT 2014 English-to-French translation task, our big model achieves a
+BLEU score of 41.0, outperforming all of the previously published single models, at
+less than 1/4 the training cost of the previous state-of-the-art model. [5]
 
 Sources:
-  [1] gastric_cancer_endoscopy.md, page 1
-  [2] gastric_cancer_endoscopy.md, page 1
-  [3] gastric_cancer_endoscopy.md, page 1
-  [4] gastric_cancer_endoscopy.md, page 1
-  [5] gastric_cancer_endoscopy.md, page 1
+  [1] attention_is_all_you_need.pdf, page 1
+  [2] attention_is_all_you_need.pdf, page 1
+  [3] attention_is_all_you_need.pdf, page 8
+  [4] attention_is_all_you_need.pdf, page 10
+  [5] attention_is_all_you_need.pdf, page 8
 ```
 
 ## How It Works
@@ -74,9 +78,10 @@ See [docs/architecture.md](docs/architecture.md) for the design choices behind e
 
 ## Evaluation
 
-The benchmark in `examples/questions.json` holds eight questions over the four sample papers, each with a known source document and the keywords a correct answer needs. Reproduce with:
+The benchmark in `examples/questions.json` holds eight questions, each with a known source document and the keywords a correct answer needs. The benchmark runs on "Attention Is All You Need" (arXiv:1706.03762), downloaded into `examples/papers/` with `examples/download_paper.sh`; the paper itself is not committed to the repository. Reproduce with:
 
 ```bash
+bash examples/download_paper.sh
 paperqa evaluate --papers examples/papers --questions examples/questions.json
 ```
 
@@ -86,7 +91,7 @@ Measured on this benchmark (top_k = 5, offline TF-IDF backend):
 | --- | --- |
 | Hit rate@5 | 1.000 |
 | MRR | 1.000 |
-| Context precision | 0.925 |
+| Context precision | 1.000 |
 | Context recall | 1.000 |
 
 Hit rate and MRR measure whether the expected source document is retrieved and how highly it ranks; context precision measures how much of the retrieved context comes from the expected source; context recall measures whether the retrieved context covers the answer keywords.
@@ -111,7 +116,8 @@ PaperQA_RAG/
 │   ├── evaluation.py       Benchmark metrics
 │   └── cli.py              paperqa command-line interface
 ├── examples/
-│   ├── papers/             Four sample papers (Markdown)
+│   ├── download_paper.sh   Fetch the example paper from arXiv
+│   ├── papers/             Downloaded papers land here (not committed)
 │   └── questions.json      Eight-question benchmark
 ├── tests/                  Pytest suite (runs offline)
 └── docs/architecture.md    Design notes

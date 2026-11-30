@@ -13,6 +13,11 @@ data/index/*.pkl
 data/index/*.npy
 data/index/*.json
 
+# Downloaded example papers (fetch with examples/download_paper.sh)
+examples/papers/*.pdf
+examples/papers/*.txt
+!examples/papers/.gitkeep
+
 # Editor / OS
 .idea/
 .vscode/
