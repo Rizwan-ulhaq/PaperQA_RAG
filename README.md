@@ -19,10 +19,10 @@ Intelligent document retrieval and question answering over research papers — L
 pip install -r requirements.txt
 pip install -e .
 
-# Fetch the paper used by the examples (Attention Is All You Need, arXiv:1706.03762)
+# Fetch the example papers (Attention Is All You Need, CLAM, BERT, ResNet, U-Net)
 bash examples/download_paper.sh
 
-# Index the downloaded paper
+# Index the downloaded papers
 paperqa index examples/papers
 
 # Ask a question
@@ -116,7 +116,7 @@ PaperQA_RAG/
 │   ├── evaluation.py       Benchmark metrics
 │   └── cli.py              paperqa command-line interface
 ├── examples/
-│   ├── download_paper.sh   Fetch the example paper from arXiv
+│   ├── download_paper.sh   Fetch the example papers from arXiv
 │   ├── papers/             Downloaded papers land here (not committed)
 │   └── questions.json      Eight-question benchmark
 ├── tests/                  Pytest suite (runs offline)
